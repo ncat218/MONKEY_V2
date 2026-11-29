@@ -1,0 +1,198 @@
+{
+  "schema_version": "monkey-demo-assets-v1",
+  "date": "2026-11-29",
+  "target": "single RTX4060 laptop",
+  "status": "UI design and verified assets only; no inference backend; laptop performance not measured",
+  "pipelines": {
+    "B0": {
+      "config": "docs/demo/configs/b0.py",
+      "detector_checkpoint": "docs/handoff/weights/b0-inference.pth"
+    },
+    "B-Clean": {
+      "config": "docs/demo/configs/b1.py",
+      "detector_checkpoint": "docs/handoff/weights/bclean-inference.pth"
+    },
+    "B1": {
+      "config": "docs/demo/configs/b1.py",
+      "detector_checkpoint": "docs/handoff/weights/b1-inference.pth"
+    },
+    "B1 + ASF": {
+      "config": "docs/demo/configs/asf.py",
+      "detector_checkpoint": "docs/handoff/weights/asf-inference.pth"
+    },
+    "B1 + EDSR": {
+      "config": "docs/demo/configs/b1.py",
+      "detector_checkpoint": "docs/handoff/weights/b1-inference.pth",
+      "edsr_checkpoint": "docs/handoff/weights/edsr64_x2-torchsr-v1.0.3.pt"
+    },
+    "B1 + ASF + EDSR": {
+      "config": "docs/demo/configs/asf.py",
+      "detector_checkpoint": "docs/handoff/weights/asf-inference.pth",
+      "edsr_checkpoint": "docs/handoff/weights/edsr64_x2-torchsr-v1.0.3.pt"
+    },
+    "B1 + ASF + EDSR + Q": {
+      "config": "docs/demo/configs/asf.py",
+      "detector_checkpoint": "docs/handoff/weights/asf-inference.pth",
+      "edsr_checkpoint": "docs/handoff/weights/edsr64_x2-torchsr-v1.0.3.pt",
+      "q_model": "docs/handoff/artifacts/tri_quality_frozen/model_janek.npz",
+      "q_metadata": "docs/handoff/artifacts/tri_quality_frozen/boxquality_fit_janek.json"
+    }
+  },
+  "encoder_directory": "docs/handoff/encoder",
+  "files": {
+    "docs/demo/configs/asf.py": {
+      "bytes": 260,
+      "sha256": "10db3183f1c84c1a5ad9d2f1cfa0eafa5f710bd7b20b35d85bca2fb7f04697a2"
+    },
+    "docs/demo/configs/b0.py": {
+      "bytes": 251,
+      "sha256": "8f0371d09a5f92542d3c903d8ff1ccdcccb149b8ef8dc4bae1b11cb81268dc10"
+    },
+    "docs/demo/configs/b1.py": {
+      "bytes": 255,
+      "sha256": "166420962b5ad65ba3dd3a80c42edca8903caabfc88f350b792e4618f4a918ea"
+    },
+    "docs/demo/provenance/asf-export.json": {
+      "bytes": 83512,
+      "sha256": "5044e8e822c60de14f200e2c4887b9d18d45f7d8948df22cc48047f45afb7003"
+    },
+    "docs/demo/provenance/edsr-export.json": {
+      "bytes": 317,
+      "sha256": "6ba3e8c8cd7ef75b7039e9925632cef17dac2fa01d2b7b71e71466a83fcd7c0f"
+    },
+    "docs/demo/provenance/encoder-export.json": {
+      "bytes": 1135,
+      "sha256": "5d2122a0a3cf10c8850dd20d2289c35c2998d72635fc3f978ef187ce0d4fa145"
+    },
+    "docs/demo/ui-preview.fragment.html": {
+      "bytes": 24863,
+      "sha256": "d8f3f64986665e6903c9bc9061dbfcc648f05bd34bec6c3b340f8f08442440e2"
+    },
+    "docs/demo/ui-preview.html": {
+      "bytes": 116740,
+      "sha256": "30bc74fe0bb9c4712b817ca77918d5d2fbaf84775fdf605e1d1a423bd0ca05d3"
+    },
+    "docs/demo/ui-preview.png": {
+      "bytes": 76097,
+      "sha256": "303b4b889b731daf50d1ac096938e75f3dc63d770a1418b40bf14ed8be8581a2"
+    },
+    "docs/handoff/artifacts/tri_quality_frozen/boxquality_fit_janek.json": {
+      "bytes": 3069,
+      "sha256": "76386825b11f9fff7d31e6129f1d7cdde67897ce7633aadf205eb6552d5ab8c3"
+    },
+    "docs/handoff/artifacts/tri_quality_frozen/model_janek.npz": {
+      "bytes": 1833,
+      "sha256": "81867a494e391db180d293635e63bfdd87ddac59b09b5aac9f18417159196eb9"
+    },
+    "docs/handoff/artifacts/tri_quality_frozen/provenance.json": {
+      "bytes": 1358,
+      "sha256": "cb80f32f5ed33e5bebaea100bd8e95c4a8950821432580942b476c4f4fd277e8"
+    },
+    "docs/handoff/configs/b0_expanded.py": {
+      "bytes": 347,
+      "sha256": "29f3579d938324c409d6acc172cf65ce8c3c6b865cc5cc7aaf6704bfa96e6a89"
+    },
+    "docs/handoff/configs/b1_expanded.py": {
+      "bytes": 345,
+      "sha256": "6db137eae1673306b97e1bea60b1e8c13dc678980c507912c13eb968ff70ffac"
+    },
+    "docs/handoff/encoder/README.md": {
+      "bytes": 50510,
+      "sha256": "8ec55b1a8e1f23a5ab2b82fba5a0c9947fc225a637ece1ebc1525443c66c004c"
+    },
+    "docs/handoff/encoder/config.json": {
+      "bytes": 1338,
+      "sha256": "f58baf575c23f525c3ff1243267e799b9aaa951beeef9a5c87d6bd64bed337a8"
+    },
+    "docs/handoff/encoder/configuration_monkeyocrv2_vitae.py": {
+      "bytes": 5011,
+      "sha256": "251d471e9f8d400c6159aa998295bd27b4a2e514b4e3528da9abb44e8c44595d"
+    },
+    "docs/handoff/encoder/model.safetensors": {
+      "bytes": 83868128,
+      "sha256": "8f4d2dc342c263ae2299a66dc39631f9424fa09c4f575b142ea40e1b1cc1bad4"
+    },
+    "docs/handoff/encoder/modeling_monkeyocrv2_vitae_vision.py": {
+      "bytes": 42799,
+      "sha256": "82d7614d14de76a0a6961e9678296ca8695901d378032ea3e6b5c2e22bbc2a31"
+    },
+    "docs/handoff/encoder/preprocessor_config.json": {
+      "bytes": 483,
+      "sha256": "146fbdeca40a80ddcb3d3c959ba48e4daa2837ab8fc4d3d1f87bcd65d6039d72"
+    },
+    "docs/handoff/inference_config.py": {
+      "bytes": 10525,
+      "sha256": "0d1a3a0b301e75938d014e4c23d74ccbcaf02b85cc26d776ba58e9810f04c3b4"
+    },
+    "docs/handoff/weights/LICENSE-torchSR-MIT.txt": {
+      "bytes": 1072,
+      "sha256": "ac959de28ce1c470cf0f9587782e944b80b0c3472067e9a598579705d25a9f8b"
+    },
+    "docs/handoff/weights/LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "docs/handoff/weights/asf-inference.pth": {
+      "bytes": 91138339,
+      "sha256": "6500fb732fd167db5b2b384484bdb203541ef6644b5d9fcd7873329b17eab0e9"
+    },
+    "docs/handoff/weights/b0-inference.pth": {
+      "bytes": 46720456,
+      "sha256": "45460883fbfbcc278cad449b94635f4e03d858ce8dfc11ebae07b7b4288dc49e"
+    },
+    "docs/handoff/weights/b1-inference.pth": {
+      "bytes": 88615117,
+      "sha256": "9c3814e494a73a0a6089ba5a6585f079ea8f5a6defdc9347213bb98a64337147"
+    },
+    "docs/handoff/weights/bclean-inference.pth": {
+      "bytes": 88619140,
+      "sha256": "94f0e4ecbb6881b4430c841845994c6568c145af7bb54fc41514eb0c78f3a6aa"
+    },
+    "docs/handoff/weights/edsr64_x2-torchsr-v1.0.3.pt": {
+      "bytes": 5491291,
+      "sha256": "2e407341a088033b3110edb33a1040891368aabcec25f010378417c1f01dbaf1"
+    },
+    "mixab/__init__.py": {
+      "bytes": 1281,
+      "sha256": "c34074faa7ebf40b2216691526176b319d2f8051a24a6ec4b133200a9a2ebec5"
+    },
+    "mixab/boxquality_devA_janek.py": {
+      "bytes": 31925,
+      "sha256": "c4ade658c800a3fea73fe6faf28beb5deccf3ffe6e707560dcb9f6180c248dae"
+    },
+    "mixab/boxquality_janek.py": {
+      "bytes": 43250,
+      "sha256": "3542a35c7196401113bd9ec88c7d04e4639ec8753d665e0ec9563363d177f263"
+    },
+    "rev4/edsr.py": {
+      "bytes": 1954,
+      "sha256": "c9f2938dd5534c20ae198d6d214d62b9d8566b954384bc167ca0ca0443140eef"
+    }
+  },
+  "frozen_settings": {
+    "B0": {
+      "mask_thr": 0.3,
+      "min_text_score": 0.45,
+      "epsilon_ratio": 0.005
+    },
+    "common": {
+      "mask_thr": 0.4,
+      "min_text_score": 0.6,
+      "epsilon_ratio": 0.01,
+      "unclip_ratio": 1.5,
+      "min_text_width": 5,
+      "max_candidates": 3000
+    },
+    "Q": {
+      "raw_floor": 0.2,
+      "quality_cutoff": 0.3315908613227198,
+      "feature_count": 13
+    },
+    "EDSR": {
+      "scale": 2,
+      "tile": 256,
+      "halo": 40
+    },
+    "precision": "fp32; matmul TF32 off; cuDNN TF32 on"
+  }
+}

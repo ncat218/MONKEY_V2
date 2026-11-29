@@ -1,0 +1,168 @@
+<div id="monkey-demo-preview" aria-label="Thiết kế demo phát hiện chữ trên laptop RTX 4060">
+  <style>
+    #monkey-demo-preview{--mk-bg:light-dark(#f6f8fa,#111719);--mk-surface:light-dark(#ffffff,#192124);--mk-text:light-dark(#18272d,#ecf3f4);--mk-sub:light-dark(#5e7079,#b0c1c8);--mk-line:light-dark(#dce5e9,#34454c);--mk-soft:light-dark(#edf3f5,#243238);--mk-accent:#147e75;--mk-on:#ffffff;--mk-radius:12px;color:var(--mk-text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;max-width:100%;color-scheme:light dark}
+    #monkey-demo-preview *{box-sizing:border-box}
+    #monkey-demo-preview button,#monkey-demo-preview select,#monkey-demo-preview input{font:inherit}
+    #monkey-demo-preview button,#monkey-demo-preview select,#monkey-demo-preview input[type=file]{max-width:100%}
+    #monkey-demo-preview button{cursor:pointer}
+    #monkey-demo-preview .mk-app{background:var(--mk-bg);border:1px solid var(--mk-line);border-radius:var(--mk-radius);overflow:hidden}
+    #monkey-demo-preview .mk-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--mk-surface);padding:22px 26px 16px}
+    #monkey-demo-preview .mk-brand{display:flex;gap:12px;align-items:center}
+    #monkey-demo-preview .mk-logo{display:grid;place-items:center;background:var(--mk-accent);color:var(--mk-on);height:42px;width:42px;border-radius:11px;font-size:20px;font-weight:600}
+    #monkey-demo-preview h1{font-size:20px;font-weight:600;line-height:1.3;margin:0}
+    #monkey-demo-preview h2{font-size:15px;font-weight:600;line-height:1.4;margin:0}
+    #monkey-demo-preview p{margin:0}
+    #monkey-demo-preview .mk-sub{font-size:12px;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-hardware{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-hardware i{width:16px;height:16px}
+    #monkey-demo-preview .mk-dot{width:7px;height:7px;border-radius:50%;background:var(--mk-sub);display:inline-block}
+    #monkey-demo-preview .mk-notice{padding:10px 26px;background:var(--mk-soft);color:var(--mk-sub);font-size:12px;border-top:1px solid var(--mk-line);border-bottom:1px solid var(--mk-line)}
+    #monkey-demo-preview .mk-tabs{display:flex;gap:24px;padding:0 26px;background:var(--mk-surface);border-bottom:1px solid var(--mk-line);overflow-wrap:anywhere}
+    #monkey-demo-preview .mk-tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mk-sub);padding:14px 0;font-weight:500}
+    #monkey-demo-preview .mk-tab[aria-selected=true]{color:var(--mk-accent);border-bottom-color:var(--mk-accent)}
+    #monkey-demo-preview .mk-workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:22px}
+    #monkey-demo-preview .mk-sidebar{display:flex;flex-direction:column;gap:18px;min-width:0}
+    #monkey-demo-preview .mk-section-title{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mk-sub);font-weight:600;margin-bottom:9px}
+    #monkey-demo-preview .mk-upload{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;text-align:center;border:1px dashed var(--mk-line);border-radius:var(--mk-radius);background:var(--mk-surface);padding:24px 12px;min-height:140px}
+    #monkey-demo-preview .mk-upload i{width:27px;height:27px;color:var(--mk-accent);margin-bottom:6px}
+    #monkey-demo-preview .mk-upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+    #monkey-demo-preview .mk-upload:focus-within{outline:2px solid var(--mk-accent);outline-offset:3px}
+    #monkey-demo-preview .mk-upload strong{font-weight:500}
+    #monkey-demo-preview .mk-field{display:flex;flex-direction:column;gap:6px;min-width:0;margin-bottom:10px}
+    #monkey-demo-preview .mk-field label{font-size:12px;font-weight:500}
+    #monkey-demo-preview select{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:8px;color:var(--mk-text);padding:9px 10px;width:100%;min-width:0}
+    #monkey-demo-preview .mk-check{display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0}
+    #monkey-demo-preview input[type=checkbox]{accent-color:var(--mk-accent)}
+    #monkey-demo-preview .mk-go{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mk-accent);color:var(--mk-on);border:0;border-radius:9px;padding:12px 15px;width:100%;font-weight:500}
+    #monkey-demo-preview .mk-go i{width:17px;height:17px}
+    #monkey-demo-preview .mk-sidebar details{border-top:1px solid var(--mk-line);padding-top:12px;font-size:12px}
+    #monkey-demo-preview summary{cursor:pointer;font-weight:500}
+    #monkey-demo-preview details p{margin-top:8px;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-gtfile{margin-top:8px;width:100%;font-size:12px}
+    #monkey-demo-preview .mk-results{min-width:0;display:flex;flex-direction:column;gap:14px}
+    #monkey-demo-preview .mk-result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    #monkey-demo-preview .mk-togglebar{display:flex;border:1px solid var(--mk-line);border-radius:8px;overflow:hidden;background:var(--mk-surface)}
+    #monkey-demo-preview .mk-togglebar button{border:0;border-right:1px solid var(--mk-line);background:transparent;color:var(--mk-sub);padding:6px 11px;font-size:12px}
+    #monkey-demo-preview .mk-togglebar button:last-child{border-right:0}
+    #monkey-demo-preview .mk-togglebar button[aria-pressed=true]{background:var(--mk-accent);color:var(--mk-on)}
+    #monkey-demo-preview .mk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #monkey-demo-preview .mk-output{min-width:0;background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:var(--mk-radius);overflow:hidden}
+    #monkey-demo-preview .mk-output-head{padding:12px 13px;border-bottom:1px solid var(--mk-line);min-height:79px}
+    #monkey-demo-preview .mk-slot{font-size:11px;color:var(--mk-sub);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+    #monkey-demo-preview .mk-model{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+    #monkey-demo-preview .mk-image{height:260px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--mk-soft)}
+    #monkey-demo-preview .mk-image img{width:100%;height:100%;object-fit:contain}
+    #monkey-demo-preview .mk-empty{display:flex;align-items:center;flex-direction:column;gap:9px;color:var(--mk-sub);padding:20px;text-align:center}
+    #monkey-demo-preview .mk-empty i{width:30px;height:30px;opacity:.6}
+    #monkey-demo-preview .mk-watermark{position:absolute;left:8px;right:8px;bottom:8px;background:var(--mk-surface);color:var(--mk-sub);padding:5px 8px;font-size:11px;border-radius:5px;text-align:center}
+    #monkey-demo-preview .mk-metrics{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;padding:10px 13px;border-top:1px solid var(--mk-line);color:var(--mk-sub)}
+    #monkey-demo-preview .mk-metrics b{font-weight:500;color:var(--mk-text)}
+    #monkey-demo-preview .mk-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-legend span{display:flex;align-items:center;gap:6px}
+    #monkey-demo-preview .mk-key{width:12px;height:9px;border:2px solid var(--mk-accent);display:inline-block}
+    #monkey-demo-preview .mk-key.gt{border-color:light-dark(#bd7717,#e7b865)}
+    #monkey-demo-preview .mk-actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+    #monkey-demo-preview .mk-secondary{display:flex;align-items:center;gap:7px;padding:8px 11px;background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:7px;color:var(--mk-text);font-size:12px}
+    #monkey-demo-preview .mk-secondary i{width:14px;height:14px}
+    #monkey-demo-preview .mk-secondary:disabled{color:var(--mk-sub);cursor:not-allowed;opacity:.65}
+    #monkey-demo-preview .mk-bottom{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--mk-line);padding:12px 22px;color:var(--mk-sub);font-size:11px;background:var(--mk-surface)}
+    #monkey-demo-preview .mk-single .mk-pair{grid-template-columns:minmax(0,1fr)}
+    #monkey-demo-preview .mk-single .mk-output-b{display:none}
+    #monkey-demo-preview .mk-single .mk-bselect{display:none}
+    #monkey-demo-preview .mk-single .mk-image{height:340px}
+    #monkey-demo-preview .mk-feedback{padding:10px 12px;background:var(--mk-soft);border-radius:8px;font-size:12px;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-model-page{padding:24px;display:grid;gap:18px}
+    #monkey-demo-preview .mk-table-wrap{overflow-x:auto}
+    #monkey-demo-preview table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}
+    #monkey-demo-preview th,#monkey-demo-preview td{padding:11px 10px;border-bottom:1px solid var(--mk-line);vertical-align:top}
+    #monkey-demo-preview th{font-weight:600;color:var(--mk-sub)}
+    #monkey-demo-preview .mk-info{padding:13px 15px;border:1px solid var(--mk-line);border-radius:9px;background:var(--mk-surface);font-size:12px;color:var(--mk-sub)}
+    #monkey-demo-preview [hidden]{display:none!important}
+    @media(max-width:750px){#monkey-demo-preview .mk-workspace{grid-template-columns:minmax(0,1fr);padding:16px}#monkey-demo-preview .mk-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#monkey-demo-preview .mk-sidebar .mk-settings{grid-column:1/-1}#monkey-demo-preview .mk-header{padding:18px}#monkey-demo-preview .mk-tabs{padding:0 18px;gap:18px}#monkey-demo-preview .mk-notice{padding:9px 18px}}
+    @media(max-width:480px){#monkey-demo-preview .mk-pair,#monkey-demo-preview .mk-sidebar{grid-template-columns:minmax(0,1fr)}#monkey-demo-preview .mk-image{height:240px}#monkey-demo-preview .mk-header{gap:12px}#monkey-demo-preview .mk-tab{font-size:12px}#monkey-demo-preview .mk-togglebar button{min-height:42px}#monkey-demo-preview .mk-model-page{padding:16px}}
+  </style>
+  <div class="mk-app">
+    <header class="mk-header">
+      <div class="mk-brand"><div class="mk-logo" aria-hidden="true">M</div><div><h1>Monkey · Text Detection</h1><p class="mk-sub">Khảo sát phát hiện chữ trên ảnh độ phân giải thấp</p></div></div>
+      <div class="mk-hardware"><i data-lucide="cpu" aria-hidden="true"></i><span>RTX 4060 Laptop</span><span class="mk-dot" aria-hidden="true"></span><span>Chưa kết nối</span></div>
+    </header>
+    <div class="mk-notice">Bản xem trước giao diện · chưa chạy mô hình, chưa có số đo inference</div>
+    <nav class="mk-tabs" role="tablist" aria-label="Chế độ demo">
+      <button class="mk-tab" type="button" role="tab" aria-selected="true" data-mode="compare">So sánh pipeline</button>
+      <button class="mk-tab" type="button" role="tab" aria-selected="false" data-mode="single">Một pipeline</button>
+      <button class="mk-tab" type="button" role="tab" aria-selected="false" data-mode="models">Thông tin mô hình</button>
+    </nav>
+    <main class="mk-workspace" id="mk-work">
+      <aside class="mk-sidebar" aria-label="Ảnh và cấu hình chạy">
+        <section>
+          <div class="mk-section-title">Ảnh đầu vào</div>
+          <label class="mk-upload"><i data-lucide="image-up" aria-hidden="true"></i><strong id="mk-file-title">Chọn ảnh hoặc kéo thả</strong><span class="mk-sub">JPG, PNG, WEBP</span><input id="mk-upload" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Chọn ảnh để xem bố cục"></label>
+          <div class="mk-field" style="margin-top:12px"><label for="mk-input-mode">Điều kiện ảnh</label><select id="mk-input-mode"><option value="original">Giữ nguyên ảnh upload</option><option value="lr2">Tạo native LR2 tổng hợp</option></select></div>
+          <p class="mk-sub" id="mk-image-info">Chưa có ảnh · kích thước sẽ hiện tại đây</p>
+        </section>
+        <section>
+          <div class="mk-section-title">Pipeline</div>
+          <div class="mk-field"><label for="mk-model-a" id="mk-label-a">Đối chứng A</label><select id="mk-model-a" aria-label="Pipeline đối chứng A"></select></div>
+          <div class="mk-field mk-bselect"><label for="mk-model-b">So sánh B</label><select id="mk-model-b" aria-label="Pipeline so sánh B"></select></div>
+          <p class="mk-sub" id="mk-method-note">B1 đã fine-tune so với tổ hợp ASF + EDSR + Q.</p>
+          <button class="mk-go" type="button" id="mk-run" style="margin-top:14px"><i data-lucide="scan-text" aria-hidden="true"></i><span>Phát hiện chữ</span></button>
+        </section>
+        <section class="mk-settings">
+          <details open><summary>Hiển thị kết quả</summary><label class="mk-check"><input id="mk-confidence" type="checkbox" checked>Hiện confidence trên box</label><label class="mk-check"><input id="mk-gt" type="checkbox">Có ground truth để đối chiếu</label><input class="mk-gtfile" id="mk-gtfile" type="file" accept=".json,.jsonl" aria-label="Chọn ground truth" hidden><p>Không có GT: chỉ hiển thị prediction và thời gian, không tính P/R/Hmean.</p></details>
+          <details style="margin-top:10px"><summary>Cấu hình báo cáo</summary><p>B1/B-Clean/ASF: mask 0,40 · score 0,60.<br>B0: mask 0,30 · score 0,45.<br>Q dùng scorer và cutoff đã khóa.</p></details>
+        </section>
+      </aside>
+      <section class="mk-results" aria-label="Kết quả so sánh">
+        <div class="mk-result-top"><h2 id="mk-result-title">Cùng một ảnh, hai pipeline</h2><div class="mk-togglebar" aria-label="Loại ảnh kết quả"><button type="button" aria-pressed="true" data-view="boxes">Detection</button><button type="button" aria-pressed="false" data-view="pmap">P-map</button><button type="button" aria-pressed="false" data-view="input">Ảnh đầu vào</button></div></div>
+        <div class="mk-pair">
+          <article class="mk-output"><div class="mk-output-head"><div class="mk-slot" id="mk-slot-a">Đối chứng A</div><div class="mk-model" id="mk-title-a">B1 · Clean/LR2</div></div><div class="mk-image" id="mk-image-a"><div class="mk-empty"><i data-lucide="scan" aria-hidden="true"></i><span>Ảnh detection của A</span><span class="mk-sub">Box chữ và confidence</span></div></div><div class="mk-metrics"><span>Vùng chữ <b>—</b></span><span>Thời gian <b>— ms</b></span></div></article>
+          <article class="mk-output mk-output-b"><div class="mk-output-head"><div class="mk-slot">So sánh B</div><div class="mk-model" id="mk-title-b">B1 + ASF + EDSR + Q</div></div><div class="mk-image" id="mk-image-b"><div class="mk-empty"><i data-lucide="scan" aria-hidden="true"></i><span>Ảnh detection của B</span><span class="mk-sub">Cùng khung ảnh, cùng cách vẽ</span></div></div><div class="mk-metrics"><span>Vùng chữ <b>—</b></span><span>Thời gian <b>— ms</b></span></div></article>
+        </div>
+        <div class="mk-legend"><span><i class="mk-key" aria-hidden="true"></i>Prediction</span><span id="mk-gt-legend" hidden><i class="mk-key gt" aria-hidden="true"></i>Ground truth</span><span class="mk-sub">Confidence là điểm của detector, không phải kết quả đọc chữ.</span></div>
+        <div id="mk-gt-metrics" hidden><div class="mk-table-wrap"><table><thead><tr><th>Pipeline</th><th>P</th><th>R</th><th>Hmean</th><th>TP / FP / FN</th><th>Recall chữ nhỏ</th></tr></thead><tbody><tr><td id="mk-gt-a">B1</td><td>—</td><td>—</td><td>—</td><td>— / — / —</td><td>—</td></tr><tr class="mk-output-b"><td id="mk-gt-b">B1 + ASF + EDSR + Q</td><td>—</td><td>—</td><td>—</td><td>— / — / —</td><td>—</td></tr></tbody></table></div><p class="mk-sub">Chỉ tính khi có GT hợp lệ và ánh xạ đúng kích thước ảnh. Đây chưa phải kết quả benchmark.</p></div>
+        <div class="mk-actions"><button class="mk-secondary" disabled type="button"><i data-lucide="download" aria-hidden="true"></i>Tải ảnh kết quả</button><button class="mk-secondary" disabled type="button"><i data-lucide="file-json" aria-hidden="true"></i>Tải prediction JSON</button></div>
+        <p class="mk-feedback" id="mk-status" role="status" aria-live="polite">Chọn pipeline để xem bố cục. Các số đo sẽ chỉ xuất hiện sau khi kết nối model thật.</p>
+      </section>
+    </main>
+    <section class="mk-model-page" id="mk-models-page" hidden aria-label="Thông tin model và phương pháp">
+      <div><h2>Các pipeline có trong demo</h2><p class="mk-sub">Detector đã huấn luyện, phục hồi RGB và lọc box ứng viên</p></div>
+      <div class="mk-table-wrap"><table><thead><tr><th>Thành phần</th><th>Vai trò</th><th>Trọng số cần có</th></tr></thead><tbody>
+        <tr><td>B0</td><td>Detector gốc</td><td>b0-inference.pth</td></tr>
+        <tr><td>B-Clean</td><td>Fine-tune 100% Clean</td><td>bclean-inference.pth</td></tr>
+        <tr><td>B1</td><td>Fine-tune 50% Clean / 50% native LR2</td><td>b1-inference.pth</td></tr>
+        <tr><td>B1 + ASF</td><td>Detector đã train tiếp với ASF</td><td>Checkpoint ASF riêng</td></tr>
+        <tr><td>EDSR ×2</td><td>Ước lượng ảnh RGB ×2 trước detector</td><td>edsr64_x2-torchsr-v1.0.3.pt</td></tr>
+        <tr><td>Q</td><td>Lọc box bằng 13 đặc trưng</td><td>model_janek.npz + metadata scorer</td></tr>
+      </tbody></table></div>
+      <p class="mk-info">Pipeline chính: Ảnh → EDSR (tùy nhánh) → MonkeyOCRv2-AS → FPNC/ASF → DBHead → tạo quad → Q (tùy nhánh). Demo định vị vùng chữ; không có bộ nhận dạng để đọc nội dung.</p>
+      <p class="mk-sub">Ngoài trọng số, máy chạy cần config detector và tài nguyên encoder MonkeyOCRv2-AS. Không nạp tất cả checkpoint cùng lúc.</p>
+    </section>
+    <footer class="mk-bottom"><span>CS431 · MonkeyOCRv2-AS + DBNet</span><span>Chạy trên laptop · 1 GPU · so sánh tuần tự</span></footer>
+  </div>
+  <script>
+    (()=>{
+      const root=document.getElementById('monkey-demo-preview');
+      const q=s=>root.querySelector(s);const qa=s=>Array.from(root.querySelectorAll(s));
+      const methods=[['b0','B0 · Detector gốc'],['bclean','B-Clean · 100% Clean'],['b1','B1 · Clean/LR2'],['asf','B1 + ASF'],['edsr','B1 + EDSR'],['combo','B1 + ASF + EDSR'],['full','B1 + ASF + EDSR + Q']];
+      const state={mode:'compare',a:'b1',b:'full',view:'boxes',confidence:true,gt:false,inputMode:'original'};
+      let imageData=null;let dimensions=null;
+      for(const select of [q('#mk-model-a'),q('#mk-model-b')])for(const [value,label] of methods){const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option)}
+      const label=v=>(methods.find(x=>x[0]===v)||methods[2])[1];
+      const icons=()=>{if(globalThis.lucide)lucide.createIcons({attrs:{width:16,height:16}})};
+      function save(){if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState({modelContent:{screen:state.mode,pipelineA:label(state.a),pipelineB:label(state.b),view:state.view,showConfidence:state.confidence,groundTruthPanel:state.gt,inputCondition:state.inputMode},privateContent:{...state}}).catch(()=>{})}
+      function renderImage(id,letter){const box=q(id);box.replaceChildren();if(imageData&&state.view!=='pmap'){const img=document.createElement('img');img.src=imageData;img.alt='Ảnh upload chỉ để xem bố cục, chưa chạy detector';box.appendChild(img);const note=document.createElement('span');note.className='mk-watermark';note.textContent=state.view==='input'?'Ảnh upload · chưa tạo LR2':'Ảnh upload · chưa có prediction';box.appendChild(note)}else{const empty=document.createElement('div');empty.className='mk-empty';const icon=document.createElement('i');icon.setAttribute('data-lucide',state.view==='pmap'?'layers':'scan');icon.setAttribute('aria-hidden','true');const title=document.createElement('span');title.textContent=state.view==='pmap'?'P-map của '+letter:state.view==='input'?'Ảnh đầu vào':'Ảnh detection của '+letter;const sub=document.createElement('span');sub.className='mk-sub';sub.textContent=state.view==='pmap'?'Bản đồ phản hồi theo vị trí':'Chưa kết nối model';empty.append(icon,title,sub);box.appendChild(empty)}}
+      function render(){q('#mk-work').hidden=state.mode==='models';q('#mk-models-page').hidden=state.mode!=='models';q('#mk-work').classList.toggle('mk-single',state.mode==='single');qa('.mk-tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===state.mode)));qa('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===state.view)));q('#mk-model-a').value=state.a;q('#mk-model-b').value=state.b;q('#mk-title-a').textContent=label(state.a);q('#mk-title-b').textContent=label(state.b);q('#mk-gt-a').textContent=label(state.a);q('#mk-gt-b').textContent=label(state.b);q('#mk-label-a').textContent=state.mode==='single'?'Pipeline':'Đối chứng A';q('#mk-slot-a').textContent=state.mode==='single'?'Pipeline đang chọn':'Đối chứng A';q('#mk-result-title').textContent=state.mode==='single'?'Kết quả phát hiện chữ':'Cùng một ảnh, hai pipeline';q('#mk-method-note').textContent=state.mode==='single'?'Chỉ nạp và chạy pipeline đang chọn.':'Hai pipeline dùng cùng ảnh đầu vào; chạy lần lượt trên một GPU.';q('#mk-confidence').checked=state.confidence;q('#mk-gt').checked=state.gt;q('#mk-gtfile').hidden=!state.gt;q('#mk-gt-legend').hidden=!state.gt;q('#mk-gt-metrics').hidden=!state.gt;q('#mk-input-mode').value=state.inputMode;renderImage('#mk-image-a','A');renderImage('#mk-image-b','B');icons()}
+      qa('.mk-tab').forEach(b=>b.addEventListener('click',()=>{state.mode=b.dataset.mode;render();save()}));qa('[data-view]').forEach(b=>b.addEventListener('click',()=>{state.view=b.dataset.view;render();save()}));
+      q('#mk-model-a').addEventListener('change',e=>{state.a=e.target.value;render();save()});q('#mk-model-b').addEventListener('change',e=>{state.b=e.target.value;render();save()});
+      q('#mk-confidence').addEventListener('change',e=>{state.confidence=e.target.checked;save()});q('#mk-gt').addEventListener('change',e=>{state.gt=e.target.checked;render();save()});
+      q('#mk-input-mode').addEventListener('change',e=>{state.inputMode=e.target.value;q('#mk-status').textContent=state.inputMode==='lr2'?'Bản demo hoàn chỉnh sẽ tạo LR2 bằng bicubic; bản xem trước chưa xử lý ảnh.':'Ảnh đầu vào được giữ nguyên trong chế độ này.';save()});
+      q('#mk-run').addEventListener('click',()=>{q('#mk-status').textContent=state.mode==='compare'&&state.a===state.b?'Đang chọn cùng một pipeline ở A và B. Hãy đổi một bên để so sánh.':'Đây là bản xem trước UI. Nút này sẽ chạy model trong demo do nhóm triển khai; hiện không tạo prediction hay số đo.'});
+      q('#mk-upload').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){q('#mk-status').textContent='Chọn ảnh JPG, PNG hoặc WEBP.';return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{imageData=reader.result;dimensions=[img.width,img.height];q('#mk-file-title').textContent='Đổi ảnh';q('#mk-image-info').textContent=file.name+' · '+dimensions[0]+' × '+dimensions[1]+' px';q('#mk-status').textContent='Ảnh chỉ được hiển thị để duyệt bố cục; chưa chạy inference.';render()};img.src=reader.result};reader.readAsDataURL(file)});
+      function restore(s){if(!s||typeof s!=='object')return;for(const k of Object.keys(state))if(typeof s[k]===typeof state[k])state[k]=s[k];if(!['compare','single','models'].includes(state.mode))state.mode='compare';if(!methods.some(x=>x[0]===state.a))state.a='b1';if(!methods.some(x=>x[0]===state.b))state.b='full';if(!['boxes','pmap','input'].includes(state.view))state.view='boxes'}
+      if(window.openai&&window.openai.widgetState)restore(window.openai.widgetState.privateContent);
+      window.addEventListener('openai:set_globals',e=>{const saved=e.detail&&e.detail.globals&&e.detail.globals.widgetState;if(saved){restore(saved.privateContent);render()}});
+      render();
+      if(globalThis.Tweak){const design={accent:'#147e75',radius:12};const tweak=new Tweak({container:root,onChange:()=>{root.style.setProperty('--mk-accent',design.accent);root.style.setProperty('--mk-radius',design.radius+'px')}});tweak.addColorPicker(design,'accent',{label:'Màu nhấn',reference:'--mk-accent'});tweak.addSlider(design,'radius',{label:'Bo góc',min:0,max:20,step:1,unit:'px'})}
+    })();
+  </script>
+</div>

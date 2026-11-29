@@ -1,0 +1,23 @@
+{
+  "auto_map": {
+    "AutoProcessor": "configuration_monkeyocrv2_vitae.MonkeyOCRv2ViTAEProcessor"
+  },
+  "min_pixels": 4096,
+  "max_pixels": 11289600,
+  "patch_size": 32,
+  "temporal_patch_size": 1,
+  "merge_size": 1,
+  "encoder_stride": 32,
+  "image_mean": [
+    0.48145466,
+    0.4578275,
+    0.40821073
+  ],
+  "image_std": [
+    0.26862954,
+    0.26130258,
+    0.27577711
+  ],
+  "image_processor_type": "Qwen2VLImageProcessor",
+  "processor_class": "MonkeyOCRv2ViTAEProcessor"
+}

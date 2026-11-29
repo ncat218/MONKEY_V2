@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "source_repository": "https://huggingface.co/zenosai/MonkeyOCRv2-AS",
+  "role": "Encoder config/code/initialization assets required by upstream backbone constructor; the selected detector state_dict is loaded strictly afterwards",
+  "files": {
+    "README.md": {
+      "sha256": "8ec55b1a8e1f23a5ab2b82fba5a0c9947fc225a637ece1ebc1525443c66c004c",
+      "bytes": 50510
+    },
+    "config.json": {
+      "sha256": "f58baf575c23f525c3ff1243267e799b9aaa951beeef9a5c87d6bd64bed337a8",
+      "bytes": 1338
+    },
+    "configuration_monkeyocrv2_vitae.py": {
+      "sha256": "251d471e9f8d400c6159aa998295bd27b4a2e514b4e3528da9abb44e8c44595d",
+      "bytes": 5011
+    },
+    "model.safetensors": {
+      "sha256": "8f4d2dc342c263ae2299a66dc39631f9424fa09c4f575b142ea40e1b1cc1bad4",
+      "bytes": 83868128
+    },
+    "modeling_monkeyocrv2_vitae_vision.py": {
+      "sha256": "82d7614d14de76a0a6961e9678296ca8695901d378032ea3e6b5c2e22bbc2a31",
+      "bytes": 42799
+    },
+    "preprocessor_config.json": {
+      "sha256": "146fbdeca40a80ddcb3d3c959ba48e4daa2837ab8fc4d3d1f87bcd65d6039d72",
+      "bytes": 483
+    }
+  }
+}
